@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jbross Digitals - 2 Days AI Web Development Bootcamp 🔥</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a0a1a, #0a1a1a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .grid-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Glowing particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 10s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ff9d, #00f0ff, #ff00ea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0, 255, 157, 0.5);
+            animation: pulse 2s ease-in-out infinite, textGlow 3s ease-in-out infinite;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 255, 157, 0.8)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 0, 234, 0.8)); }
+        }
+        
+        .tagline {
+            font-size: 1.2em;
+            color: #00ff9d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: flicker 3s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .alert-banner {
+            background: linear-gradient(90deg, #ff0066, #ff00ea, #ff0066);
+            background-size: 200% 100%;
+            animation: bannerSlide 3s linear infinite;
+            padding: 20px;
+            margin-bottom: 40px;
+            border: 3px solid #ff00ea;
+            box-shadow: 0 0 30px rgba(255, 0, 234, 0.6), 
+                        inset 0 0 30px rgba(255, 0, 234, 0.2);
+            transform: rotate(-1deg);
+            position: relative;
+        }
+        
+        @keyframes bannerSlide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .alert-banner::before {
+            content: '🔥 ALERT 🔥';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0a0a0a;
+            padding: 5px 20px;
+            font-weight: 900;
+            font-size: 0.9em;
+            border: 2px solid #ff00ea;
+            box-shadow: 0 0 20px rgba(255, 0, 234, 0.8);
+        }
+        
+        .alert-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .headline {
+            font-size: 3.5em;
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 30px 0;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff, #00ff9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideIn 1s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .highlight {
+            color: #00f0ff;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+            animation: neonPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes neonPulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(0, 240, 255, 1), 0 0 60px rgba(0, 240, 255, 0.8); }
+        }
+        
+        .subheadline {
+            font-size: 1.5em;
+            margin: 20px auto;
+            max-width: 900px;
+            line-height: 1.6;
+            color: #ddd;
+        }
+        
+        .naija-flex {
+            color: #00ff9d;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(0, 255, 157, 0.8);
+        }
+        
+        /* Countdown Timer */
+        .countdown-section {
+            background: linear-gradient(135deg, rgba(255, 0, 102, 0.2), rgba(0, 240, 255, 0.2));
+            border: 3px solid #ff0066;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 800px;
+            box-shadow: 0 0 50px rgba(255, 0, 102, 0.5), 
+                        inset 0 0 50px rgba(255, 0, 102, 0.1);
+            animation: borderPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes borderPulse {
+            0%, 100% { box-shadow: 0 0 50px rgba(255, 0, 102, 0.5), inset 0 0 50px rgba(255, 0, 102, 0.1); }
+            50% { box-shadow: 0 0 80px rgba(255, 0, 102, 0.8), inset 0 0 80px rgba(255, 0, 102, 0.2); }
+        }
+        
+        .countdown-title {
+            font-size: 1.8em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #ff0066;
+            text-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ff9d;
+            border-radius: 15px;
+            padding: 20px 30px;
+            min-width: 120px;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.4);
+            animation: itemGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes itemGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 255, 157, 0.4); }
+            50% { box-shadow: 0 0 50px rgba(0, 255, 157, 0.8); }
+        }
+        
+        .countdown-number {
+            font-size: 3em;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            color: #00ff9d;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.8);
+        }
+        
+        .countdown-label {
+            font-size: 0.9em;
+            text-transform: uppercase;
+            color: #00f0ff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        /* Course Content */
+        .course-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 50px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ff00ea, #00f0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .days-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .day-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 3px solid #00ff9d;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .day-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 60px rgba(0, 255, 157, 0.6);
+            border-color: #00f0ff;
+        }
+        
+        .day-number {
+            font-size: 1.5em;
+            font-weight: 900;
+            color: #ff00ea;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .day-title {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #00ff9d;
+        }
+        
+        .module-list {
+            list-style: none;
+        }
+        
+        .module-item {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .module-item::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: #00f0ff;
+            font-size: 1.2em;
+            animation: zap 1.5s infinite;
+        }
+        
+        @keyframes zap {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .module-item strong {
+            color: #00ff9d;
+            font-weight: 700;
+        }
+        
+        /* Scarcity Section */
+        .scarcity-box {
+            background: linear-gradient(135deg, rgba(255, 0, 102, 0.3), rgba(255, 0, 234, 0.3));
+            border: 4px solid #ff0066;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px auto;
+            max-width: 900px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 0, 102, 0.6);
+            animation: shake 5s infinite;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .scarcity-title {
+            font-size: 2.2em;
+            font-weight: 900;
+            color: #ff0066;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(255, 0, 102, 0.8);
+        }
+        
+        .spots-left {
+            font-size: 4em;
+            font-weight: 900;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .scarcity-text {
+            font-size: 1.3em;
+            margin: 20px 0;
+            color: #fff;
+        }
+        
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .benefit-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00f0ff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.6);
+        }
+        
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #00ff9d;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-text {
+            color: #ddd;
+            line-height: 1.6;
+        }
+        
+        /* Pricing */
+        .pricing-section {
+            max-width: 600px;
+            margin: 80px auto;
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.2), rgba(0, 240, 255, 0.2));
+            border: 4px solid #00ff9d;
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 0 80px rgba(0, 255, 157, 0.5);
+            position: relative;
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: -30px;
+            right: 30px;
+            background: #ff0066;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.2em;
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.8);
+            transform: rotate(10deg);
+            animation: wiggle 3s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(10deg); }
+            50% { transform: rotate(-10deg); }
+        }
+        
+        .old-price {
+            font-size: 2em;
+            text-decoration: line-through;
+            color: #ff0066;
+            margin-bottom: 10px;
+        }
+        
+        .new-price {
+            font-size: 4em;
+            font-weight: 900;
+            color: #00ff9d;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 255, 157, 0.8);
+        }
+        
+        .price-breakdown {
+            font-size: 1.1em;
+            color: #00f0ff;
+            margin-bottom: 30px;
+        }
+        
+        /* CTA Buttons */
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        
+        .cta-btn {
+            font-size: 1.5em;
+            font-weight: 900;
+            padding: 25px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .cta-primary {
+            background: linear-gradient(135deg, #00ff9d, #00f0ff);
+            color: #0a0a0a;
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.6);
+            animation: btnPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes btnPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(0, 255, 157, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(0, 255, 157, 0.9); }
+        }
+        
+        .cta-primary:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 80px rgba(0, 255, 157, 1);
+        }
+        
+        .cta-whatsapp {
+            background: #25D366;
+            color: #fff;
+            box-shadow: 0 0 40px rgba(37, 211, 102, 0.6);
+        }
+        
+        .cta-whatsapp:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(37, 211, 102, 0.9);
+        }
+        
+        /* Testimonial */
+        .social-proof {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff00ea;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 0, 234, 0.3);
+        }
+        
+        .proof-title {
+            font-size: 2em;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff00ea;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 900;
+            color: #00ff9d;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.8);
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #ddd;
+            margin-top: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 2px solid #00ff9d;
+        }
+        
+        .footer-text {
+            color: #888;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .footer-highlight {
+            color: #00ff9d;
+            font-weight: 700;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5em;
+            }
+            
+            .headline {
+                font-size: 2em;
+            }
+            
+            .subheadline {
+                font-size: 1.2em;
+            }
+            
+            .days-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                padding: 15px 20px;
+                min-width: 80px;
+            }
+            
+            .countdown-number {
+                font-size: 2em;
+            }
+            
+            .new-price {
+                font-size: 3em;
+            }
+            
+            .cta-btn {
+                font-size: 1.2em;
+                padding: 20px 40px;
+            }
+        }
+        
+        /* Extra glitch effect */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .glitch {
+            animation: glitch 0.3s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    
+    <!-- Animated particles -->
+    <div id="particles"></div>
+    
+    <header>
+        <h1 class="logo">JBROSS DIGITALS</h1>
+        <p class="tagline">🚀 AI-Powered Future Starts Here 🚀</p>
+    </header>
+    
+    <div class="hero">
+        <div class="alert-banner">
+            <p class="alert-text">⚠️ ONLY 7 SPOTS LEFT FOR THIS WEEKEND! ⚠️</p>
+        </div>
+        
+        <h2 class="headline">
+            Build <span class="highlight">AI-Powered Websites</span><br>
+            In Just 2 Days!<br>
+            <span style="font-size: 0.7em;">No Coding Experience Needed!</span>
+        </h2>
+        
+        <p class="subheadline">
+            Stop wasting time watching useless YouTube tutorials! This <span class="naija-flex">weekend bootcamp</span> will turn you into a <span class="naija-flex">certified AI web developer</span> who can build and sell websites for <span class="naija-flex">₦300,000 - ₦1,000,000</span> each! 💰
+        </p>
+        
+        <div class="countdown-section">
+            <h3 class="countdown-title">🔥 Class Starts In 🔥</h3>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section class="course-section">
+        <h2 class="section-title">💎 What You'll Master This Weekend 💎</h2>
+        
+        <div class="days-container">
+            <!-- Day 1 -->
+            <div class="day-card">
+                <div class="day-number">Day 1 - Saturday</div>
+                <h3 class="day-title">AI Fundamentals & Website Building</h3>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <strong>Module 1:</strong> Introduction to AI Tools - ChatGPT, Claude, Gemini (Hands-on setup)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 2:</strong> AI Prompt Engineering for Web Development (The secret sauce!)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 3:</strong> Building Your First Website with AI - No Code! (Live demo)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 4:</strong> Advanced AI Website Builders - Wix AI, Framer AI, Webflow (Platform comparison)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 5:</strong> Customization & Design Psychology (Colors, layouts, conversion tricks)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 6:</strong> Real Project - Build a Landing Page for a Nigerian Business (Portfolio piece!)
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Day 2 -->
+            <div class="day-card">
+                <div class="day-number">Day 2 - Sunday</div>
+                <h3 class="day-title">Advanced Features & Monetization</h3>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <strong>Module 7:</strong> Adding E-commerce with AI - Payment integration for Naija (Paystack, Flutterwave)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 8:</strong> AI Content Generation - Auto-write blog posts, product descriptions, social media
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 9:</strong> SEO with AI - Rank #1 on Google (Dominate your market!)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 10:</strong> Website Deployment & Hosting (Get your site LIVE!)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 11:</strong> Client Acquisition Strategies - Where to find clients in Nigeria (Upwork, Fiverr, LinkedIn, Local businesses)
+                    </li>
+                    <li class="module-item">
+                        <strong>Module 12:</strong> Pricing & Packaging Your Services - How to charge ₦500K+ per project! 🤑
+                    </li>
+                    <li class="module-item">
+                        <strong>BONUS:</strong> Build Your Portfolio Website Live + Certificate of Completion!
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🎓</div>
+                <h4 class="benefit-title">Certificate Included</h4>
+                <p class="benefit-text">Get a professional certificate to boost your credibility with clients!</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">💻</div>
+                <h4 class="benefit-title">Lifetime Access</h4>
+                <p class="benefit-text">All course materials, recordings, and updates - FOREVER!</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">👥</div>
+                <h4 class="benefit-title">Private Community</h4>
+                <p class="benefit-text">Join our exclusive Telegram/WhatsApp group for ongoing support!</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">🚀</div>
+                <h4 class="benefit-title">Real Projects</h4>
+                <p class="benefit-text">Build 3+ portfolio websites during the bootcamp!</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h4 class="benefit-title">Client Scripts</h4>
+                <p class="benefit-text">Get our proven sales scripts and proposals that close deals!</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h4 class="benefit-title">Live Support</h4>
+                <p class="benefit-text">Ask questions LIVE during class - no question is too small!</p>
+            </div>
+        </div>
+    </section>
+    
+    <div class="scarcity-box">
+        <h3 class="scarcity-title">⏰ URGENT: Limited Spots Available! ⏰</h3>
+        <div class="spots-left">
+            <span id="spotsLeft">7</span> SPOTS LEFT
+        </div>
+        <p class="scarcity-text">
+            We keep our classes SMALL (max 15 students) so everyone gets personalized attention.<br>
+            <strong style="color: #ff0066;">Once these 7 spots are gone, registration closes FOREVER for this batch!</strong>
+        </p>
+        <p style="color: #00ff9d; font-weight: 700; margin-top: 20px;">
+            Next batch won't be until MARCH 2026 - don't miss this opportunity! 🚨
+        </p>
+    </div>
+    
+    <div class="pricing-section">
+        <div class="price-tag">70% OFF! 🔥</div>
+        <h3 style="font-size: 2em; margin-bottom: 20px; color: #00ff9d;">Investment in Your Future</h3>
+        <div class="old-price">₦100,000</div>
+        <div class="new-price">₦30,000</div>
+        <p class="price-breakdown">
+            That's just <strong style="color: #00ff9d;">₦15,000 per day</strong> to learn a skill that pays ₦500K+ per month! 💪
+        </p>
+        <p style="color: #fff; margin-bottom: 30px; font-size: 1.1em;">
+            🎁 <strong>EARLY BIRD BONUS:</strong> Register in the next 24 hours and get a FREE "AI Copywriting Masterclass" (Worth ₦20,000)!
+        </p>
+        
+        <div class="cta-container">
+            <button class="cta-btn cta-primary" onclick="initiatePayment()">
+                💳 PAY NOW - SECURE YOUR SPOT! 💳
+            </button>
+            
+            <a href="https://wa.me/2348012345678?text=I%20want%20to%20register%20for%20the%202-Day%20AI%20Web%20Development%20Bootcamp!" 
+               class="cta-btn cta-whatsapp" target="_blank">
+                📱 CHAT ON WHATSAPP - ASK QUESTIONS 📱
+            </a>
+        </div>
+        
+        <p style="color: #00f0ff; margin-top: 30px; font-size: 0.95em;">
+            ✅ Secure Payment via Paystack/Flutterwave<br>
+            ✅ Money-Back Guarantee if not satisfied!<br>
+            ✅ Instant confirmation via email & WhatsApp
+        </p>
+    </div>
+    
+    <div class="social-proof">
+        <h3 class="proof-title">🏆 Join 200+ Successful Students 🏆</h3>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Students Trained</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">₦500K+</div>
+                <div class="stat-label">Avg. Monthly Earnings</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.9/5</div>
+                <div class="stat-label">Student Rating</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 30px; background: rgba(0, 0, 0, 0.5); border-radius: 15px; border-left: 4px solid #00ff9d;">
+            <p style="font-style: italic; color: #ddd; font-size: 1.1em; line-height: 1.8;">
+                "Before this course, I was struggling to find work. Now I make ₦600,000 monthly building websites for small businesses in Lagos. Jbross Digitals changed my life!" 
+            </p>
+            <p style="margin-top: 15px; color: #00ff9d; font-weight: 700;">
+                - Chioma A., Lagos (December 2025 Batch)
+            </p>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin: 60px 0;">
+        <h3 style="font-size: 2.5em; margin-bottom: 30px; color: #ff0066; text-shadow: 0 0 30px rgba(255, 0, 102, 0.8);">
+            ⚠️ DON'T MAKE THIS MISTAKE ⚠️
+        </h3>
+        <p style="font-size: 1.3em; max-width: 800px; margin: 0 auto 30px; line-height: 1.8; color: #ddd;">
+            Every month, people tell us: <strong style="color: #ff0066;">"I wish I joined last month's batch!"</strong><br><br>
+            Don't be that person. While you're thinking about it, someone else is registering and securing their spot.<br><br>
+            <strong style="color: #00ff9d; font-size: 1.2em;">The question is not IF you should learn this skill, but WHEN.</strong><br>
+            Why wait when the opportunity is RIGHT HERE, RIGHT NOW?
+        </p>
+        
+        <div class="cta-container" style="margin-top: 40px;">
+            <button class="cta-btn cta-primary glitch" onclick="initiatePayment()">
+                🚀 YES! I WANT TO SECURE MY SPOT NOW! 🚀
+            </button>
+        </div>
+    </div>
+    
+    <footer>
+        <p class="footer-text">
+            © 2026 <span class="footer-highlight">Jbross Digitals</span> - Empowering African Tech Talent 🌍
+        </p>
+        <p class="footer-text">
+            📧 Email: info@jbrossdigitals.com | 📱 WhatsApp: +234 801 234 5678
+        </p>
+        <p class="footer-text" style="margin-top: 20px; font-size: 0.85em;">
+            All payments are secure and encrypted. Money-back guarantee applies.
+        </p>
+    </footer>
+    
+    <script>
+        // Countdown Timer (Set to this weekend - Saturday 9 AM)
+        function updateCountdown() {
+            const now = new Date();
+            const targetDate = new Date();
+            
+            // Set to this coming Saturday at 9 AM
+            const daysUntilSaturday = (6 - now.getDay() + 7) % 7 || 7;
+            targetDate.setDate(now.getDate() + daysUntilSaturday);
+            targetDate.setHours(9, 0, 0, 0);
+            
+            const difference = targetDate - now;
+            
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Spots counter with random decrease
+        let spotsLeft = 7;
+        setInterval(() => {
+            if (spotsLeft > 3 && Math.random() > 0.7) {
+                spotsLeft--;
+                document.getElementById('spotsLeft').textContent = spotsLeft;
+            }
+        }, 45000); // Decrease every 45 seconds randomly
+        
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#00ff9d', '#00f0ff', '#ff00ea', '#ff0066'];
+        
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+        
+        // Payment function
+        function initiatePayment() {
+            // Replace with actual Paystack/Flutterwave integration
+            alert('🎉 Redirecting to secure payment gateway...\n\nAmount: ₦30,000\n\nYou will receive confirmation via email and WhatsApp immediately after payment!');
+            
+            // In production, integrate Paystack like this:
+            // PaystackPop.setup({
+            //     key: 'your-public-key',
+            //     email: 'customer@email.com',
+            //     amount: 30000 * 100,
+            //     currency: 'NGN',
+            //     ref: 'JBROSS-'+Math.floor((Math.random() * 1000000000) + 1),
+            //     callback: function(response){
+            //         window.location = "success.html?reference=" + response.reference;
+            //     }
+            // });
+        }
+        
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.day-card, .benefit-card, .scarcity-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
